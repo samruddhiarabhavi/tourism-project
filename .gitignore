@@ -1,3 +1,26 @@
+# Dependencies
 node_modules/
-.env
+
+# Build output
 dist/
+
+# Environment variables - NEVER commit this
+.env
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# TypeScript cache
+*.tsbuildinfo

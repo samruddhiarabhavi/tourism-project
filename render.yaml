@@ -1,0 +1,63 @@
+# render.yaml — Render Deployment Configuration
+# Place this file in the ROOT of your project
+
+services:
+  - type: web
+    name: travel-marketplace-api
+    env: node
+    region: singapore   # closest to India
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: API_PREFIX
+        value: api/v1
+
+      # Database — fill these from Railway MySQL
+      - key: DB_HOST
+        sync: false       # you set this manually in Render dashboard
+      - key: DB_PORT
+        value: 3306
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_DATABASE
+        value: travel_marketplace
+
+      # JWT — change these to random strings
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 30d
+
+      # CORS — your frontend URL goes here
+      - key: CORS_ORIGINS
+        value: '*'
+
+      # Razorpay — add when ready
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+
+      # Google Maps — add when ready
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+
+      # Redis — disable for now on free tier
+      - key: REDIS_HOST
+        value: localhost
+      - key: REDIS_PORT
+        value: 6379

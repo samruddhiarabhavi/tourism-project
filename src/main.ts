@@ -1,5 +1,5 @@
 // ============================================================
-// main.ts — Application Entry Point
+// main.ts — Application Entry Point (Render Ready)
 // ============================================================
 
 import { Logger, ValidationPipe } from '@nestjs/common';
@@ -14,7 +14,7 @@ async function bootstrap() {
   const cfg     = app.get(ConfigService);
   const port    = cfg.get<number>('PORT', 3000);
   const prefix  = cfg.get<string>('API_PREFIX', 'api/v1');
-  const origins = cfg.get<string>('CORS_ORIGINS', 'http://localhost:3001').split(',');
+  const origins = cfg.get<string>('CORS_ORIGINS', '*').split(',');
 
   app.setGlobalPrefix(prefix);
 
@@ -32,9 +32,10 @@ async function bootstrap() {
     transformOptions: { enableImplicitConversion: true },
   }));
 
-  await app.listen(port);
-  logger.log(`🚀 Travel API running at http://localhost:${port}/${prefix}`);
-  logger.log(`📦 Environment: ${cfg.get('NODE_ENV', 'development')}`);
+  //  IMPORTANT: Listen on 0.0.0.0 for Render deployment
+  await app.listen(port, '0.0.0.0');
+  logger.log(` Travel API running on port ${port}/${prefix}`);
+  logger.log(` Environment: ${cfg.get('NODE_ENV', 'development')}`);
 }
 
 bootstrap();
