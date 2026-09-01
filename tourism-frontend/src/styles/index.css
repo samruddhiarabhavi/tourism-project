@@ -1,0 +1,57 @@
+:root {
+  --color-indigo: #142b44;
+  --color-indigo-deep: #0e2033;
+  --color-marigold: #e9a23b;
+  --color-marigold-soft: #f2c584;
+  --color-paper: #f7f2e7;
+  --color-ink: #1c1a17;
+  --color-ink-soft: #5a564d;
+  --color-teal: #2f6e64;
+  --color-line: #e3dbc9;
+  --color-error: #b3432b;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --radius-card: 4px;
+  --radius-control: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-teal);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
